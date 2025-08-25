@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Counselor — minimal</title>
+
+    <!-- Google Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playwrite+HU:wght@100..400&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+
+    <style>
+      /* Typography & Colors */
+      .mark {
+        color: blueviolet;
+      }
+      .marcos {
+        color: #ff6464;
+      }
+      .juanmeansjohn h3 {
+        color: aqua;
+      }
+      .juanmeansjohn p {
+        color: rgb(145, 145, 145);
+      }
+
+      /* Lists & Links */
+      ul li {
+        list-style-type: none;
+        font-family: "Playwrite HU", cursive;
+      }
+      a {
+        text-decoration: none;
+        color: black;
+      }
+      a:hover {
+        color: azure;
+        background-color: aqua;
+        cursor: pointer;
+      }
+
+      /* Backgrounds */
+      .rel {
+        background-image: url(luf.jpg);
+        height: 100vh;
+        background-size: cover;
+      }
+      .rel-small {
+        background-image: url(luf.jpg);
+        height: 360px;
+        background-size: cover;
+      }
+      .rel-blog {
+        background-image: url(luf.jpg);
+        height: 180px;
+        background-size: cover;
+      }
+      .today {
+        background-image: url(freepik_assistant_1754747465601.png);
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        position: relative;
+      }
+      .today h1 {
+        color: azure;
+        font-family: "Playwrite HU", cursive;
+        font-size: 48px;
+        max-width: 700px;
+      }
+      .today p {
+        color: rgb(255, 234, 0);
+        font-family: "Playwrite HU", cursive;
+        max-width: 560px;
+      }
+
+      /* Layout helpers */
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 16px;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .col {
+        flex: 1 1 280px;
+      }
+      .center {
+        text-align: center;
+      }
+      .section {
+        padding: 56px 0;
+      }
+      .light {
+        background: #10782a;
+        font-size: 14px;
+      }
+      .dark {
+        background: #111;
+        color: #eee;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        padding: 12px 18px;
+        border: 1px solid #000;
+      }
+      .btn1 {
+        display: inline-block;
+        background-color: #10782a;
+        color: #fff;
+        padding: 14px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 14px;
+        border: none;
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .btn1:hover {
+        background-color: #0d5f20;
+        transform: translateY(-2px);
+      }
+
+      /* Header */
+      header.container.row {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: #fff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 16px;
+      }
+      .nav-links {
+        gap: 16px;
+        padding: 0;
+        margin: 0;
+      }
+      .logo {
+        font-weight: 700;
+        font-size: 24px;
+      }
+
+      /* Hero overlay */
+      .hero-overlay {
+        background: rgba(0, 0, 0, 0.45);
+        height: 100%;
+        width: 100%;
+      }
+      .hero-content {
+        padding-top: 100px;
+      }
+
+      /* Utility */
+      .flex-between {
+        justify-content: space-between;
+        align-items: center;
+      }
+      .social-icons {
+        display: flex;
+        gap: 15px;
+      }
+      .gap-12 {
+        gap: 12px;
+      }
+      .gap-10 {
+        gap: 10px;
+      }
+      .mt-0 {
+        margin-top: 0;
+      }
+      .mt-12 {
+        margin-top: 12px;
+      }
+      .mt-24 {
+        margin-top: 24px;
+      }
+      .p-12 {
+        padding: 12px;
+      }
+      .p-16 {
+        padding: 16px;
+      }
+      .border-light {
+        border: 1px solid #ddd;
+      }
+      .border-gray {
+        border: 1px solid #eee;
+      }
+      .form-input {
+        flex: 1;
+        padding: 12px;
+      }
+      .form-textarea {
+        width: 100%;
+        margin-top: 12px;
+        padding: 12px;
+        min-height: 140px;
+      }
+
+      /* Reset */
+      body {
+        margin: 0;
+        font-family: system-ui, Arial, sans-serif;
+      }
+      /* About Section */
+      .about-image img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .about-content .subtitle {
+        color: #10782a;
+        font-weight: 600;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+      }
+
+      .about-content .title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-top: 8px;
+        margin-bottom: 16px;
+      }
+
+      .about-content p {
+        margin-top: 12px;
+        color: #555;
+        line-height: 1.7;
+      }
+
+      .video-btn {
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+      }
+
+      .video-icon {
+        background: #d6f5e1;
+        padding: 12px 16px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .video-icon i {
+        color: #10782a;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Top contact bar -->
+    <div class="light">
+      <div class="container row flex-between">
+        <div>+00 1234 567 • info@example.com</div>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#"><i class="fa-brands fa-twitter"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-dribbble"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navbar -->
+    <header class="container row">
+      <a class="mark logo" href="#home">Counselor</a>
+      <nav>
+        <ul class="row nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#team">Counselor</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="home" class="today">
+      <div class="hero-overlay">
+        <div class="container hero-content">
+          <h1 class="mark">Counseling For Your Better Life</h1>
+          <p>
+            A small river named Duden flows by their place and supplies it with
+            the necessary regelialia.
+          </p>
+          <div class="row gap-12">
+            <a href="#contact" class="btn1">Contact us</a>
+            <a href="#about" class="btn1">Read more</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Three feature cards -->
+    <section class="section light">
+      <div class="container row center">
+        <div class="col juanmeansjohn">
+          <h3>100% Confidential</h3>
+          <p>A small river named Duden flows...</p>
+        </div>
+        <div class="col juanmeansjohn">
+          <h3>Qualified Team</h3>
+          <p>A small river named Duden flows...</p>
+        </div>
+        <div class="col juanmeansjohn">
+          <h3>Individual Approach</h3>
+          <p>A small river named Duden flows...</p>
+        </div>
+      </div>
+    </section>
+    <section id="about" class="section about">
+      <div class="container row">
+        <!-- Left: Image -->
+        <div class="col about-image">
+          <img src="freepik_assistant_1754747465601.png" alt="Counselor" />
+        </div>
+        <div class="col about-content">
+          <p class="subtitle">WELCOME TO COUNSELOR</p>
+          <h2 class="title">Best Counseling Funding Network Worldwide.</h2>
+          <p>
+            A small river named Duden flows by their place and supplies it with
+            the necessary regelialia. It is a paradisematic country, in which
+            roasted parts of sentences fly into your mouth.
+          </p>
+          <p>
+            On her way she met a copy. The copy warned the Little Blind Text,
+            that where it came from it would have been rewritten a thousand
+            times and everything that was left from its origin would be the word
+            "and" and the Little Blind Text should turn around and return to its
+            own, safe country.
+          </p>
+
+          <!-- Video Button -->
+          <div class="video-btn">
+            <div class="video-icon">
+              <i class="fa-solid fa-play"></i>
+            </div>
+            <span>WATCH OUR CONSULTANT VIDEO</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section light">
+      <div class="container center juanmeansjohn">
+        <h3>Affordable Packages</h3>
+      </div>
+      <div class="container row">
+        <div class="col border-light p-16">
+          <h4>$49 /mo</h4>
+          <p class="marcos">For Adults</p>
+          <ul>
+            <li>Individual Counseling</li>
+            <li>Couples Therapy</li>
+            <li>Family Therapy</li>
+          </ul>
+          <a class="btn" href="#contact">Get Started</a>
+        </div>
+        <div class="col border-light p-16">
+          <h4>$79 /mo</h4>
+          <p class="marcos">For Children</p>
+          <ul>
+            <li>Counseling for Children</li>
+            <li>Behavioral Management</li>
+            <li>Educational Counseling</li>
+          </ul>
+          <a class="btn" href="#contact">Get Started</a>
+        </div>
+        <div class="col border-light p-16">
+          <h4>$109 /mo</h4>
+          <p class="marcos">For Business</p>
+          <ul>
+            <li>Consultancy Services</li>
+            <li>Employee Counseling</li>
+            <li>Psychological Assessment</li>
+          </ul>
+          <a class="btn" href="#contact">Get Started</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="container center juanmeansjohn">
+        <h3>Send a Message & Get in touch!</h3>
+      </div>
+      <div class="container row">
+        <form class="col" onsubmit="return false;" style="max-width: 520px">
+          <div class="row gap-12">
+            <input class="form-input" placeholder="Your Name" />
+            <input class="form-input" placeholder="Your Email" />
+          </div>
+          <input
+            class="form-input mt-12"
+            placeholder="Subject"
+            style="width: 100%"
+          />
+          <textarea class="form-textarea" placeholder="Message"></textarea>
+          <button class="btn mt-12" type="submit">Send Message</button>
+        </form>
+        <div class="col">
+          <h4>Have a Questions?</h4>
+          <ul>
+            <li>203 Fake St. Mountain View, San Francisco, USA</li>
+            <li>+2 392 3929 210</li>
+            <li>info@example.com</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="section light">
+      <div class="container center juanmeansjohn">
+        <h3>Recent Blog</h3>
+      </div>
+      <div class="container row">
+        <article class="col border-gray p-12">
+          <div class="rel-blog"></div>
+          <small>18 April 2020</small>
+          <h4>Social Media Risks To Mental Health</h4>
+          <p>A small river named Duden flows...</p>
+        </article>
+        <article class="col border-gray p-12">
+          <div class="rel-blog"></div>
+          <small>18 April 2020</small>
+          <h4>Social Media Risks To Mental Health</h4>
+          <p>A small river named Duden flows...</p>
+        </article>
+        <article class="col border-gray p-12">
+          <div class="rel-blog"></div>
+          <small>18 April 2020</small>
+          <h4>Social Media Risks To Mental Health</h4>
+          <p>A small river named Duden flows...</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="dark section">
+      <div class="container row">
+        <div class="col">
+          <h4 class="mark">Counselor</h4>
+          <p>Far far away, behind the word mountains...</p>
+          <div class="row gap-10">
+            <a href="#">•</a>
+            <a href="#">•</a>
+            <a href="#">•</a>
+          </div>
+        </div>
+        <div class="col">
+          <h4>Explore</h4>
+          <ul>
+            <li>About</li>
+            <li>Contact</li>
+            <li>What We Do</li>
+            <li>Plans & Pricing</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Legal</h4>
+          <ul>
+            <li>Join us</li>
+            <li>Blog</li>
+            <li>Privacy & Policy</li>
+            <li>Term & Conditions</li>
+          </ul>
+        </div>
+        <div class="col">
+          <h4>Company</h4>
+          <ul>
+            <li>About Us</li>
+            <li>Blog</li>
+            <li>Contact</li>
+            <li>Careers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="container center mt-24">
+        <small
+          >Copyright © All rights reserved | Template idea by Colorlib</small
+        >
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,78 @@
+.mark {
+  color: blueviolet;
+}
+.marcos {
+  color: #ff6464;
+}
+
+.juanmeansjohn h3 {
+  color: aqua;
+}
+.juanmeansjohn p {
+  color: rgb(145, 145, 145);
+}
+
+ul li {
+  list-style-type: none;
+  font-family: "Playwrite HU", cursive;
+}
+a {
+  text-decoration: none;
+  color: black;
+}
+a:hover {
+  color: azure;
+  background-color: aqua;
+  cursor: pointer;
+}
+.rel {
+  background-image: url(/img1.jpg);
+  height: 100vh;
+  background-size: cover;
+}
+.today {
+  background-image: url(images/luf.jpg);
+  background-size: cover;
+  background-position: center;
+  height: 100vh;
+}
+.today h1 {
+  color: azure;
+  font-family: "Playwrite HU", cursive;
+}
+.today p {
+  color: rgb(255, 234, 0);
+  font-family: "Playwrite HU", cursivimagese;
+}
+.box {
+  display: flex;
+  width: 50%;
+  height: 50vh;
+  justify-content: space-around;
+  padding-left: 200px;
+  padding-top: 200px;
+  background-color: gold;
+}
+.a {
+  height: 100px;
+  width: 100px;
+  background-color: rgb(0, 0, 0);
+  border: #ff6464 2px dotted;
+}
+.b {
+  height: 100px;
+  width: 100px;
+  background-color: rgb(255, 0, 0);
+  border: #64d0ff 2px double;
+  position: absolute;
+  top: 500px;
+}
+.c {
+  height: 100px;
+  width: 100px;
+  background-color: rgb(0, 255, 106);
+  border: #ff0000 2px dotted;
+  position: relative;
+  top: 50px;
+  border-radius: 50px;
+}
